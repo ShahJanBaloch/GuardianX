@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+data/*
+!data/.gitkeep
+models/*.pt
+models/*.onnx
+*.log
