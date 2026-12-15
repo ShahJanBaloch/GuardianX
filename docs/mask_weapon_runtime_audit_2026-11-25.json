@@ -1,0 +1,314 @@
+{
+  "audited_at_utc": "2026-11-24T19:21:34.293859+00:00",
+  "scope": "Read-only local artifact/runtime inspection; blank-frame service scheduling check; no evidence or events persisted.",
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "executable": "S:\\GUARDIANX\\.venv\\Scripts\\python.exe",
+    "opencv": "4.11.0",
+    "numpy": "2.1.1",
+    "keras_backend_environment": null,
+    "packages": {
+      "opencv-python": "4.11.0.86",
+      "numpy": "2.1.1",
+      "torch": "2.15.0",
+      "keras": "3.13.2",
+      "h5py": "3.11.0",
+      "tensorflow": null,
+      "onnxruntime": null
+    }
+  },
+  "mask": {
+    "artifact": {
+      "path": "models\\Face-Mask-Detection-master\\densenet121_detection_model.h5",
+      "size": 29324784,
+      "sha256": "aef39c9938e7002b1ef9ddc0662549f8cb94a156cda64193e0eb39c17c28b8c9",
+      "hdf5_backend": "tensorflow",
+      "keras_version": "2.3.0-tf",
+      "model_class": "Model",
+      "layer_count": 430,
+      "dataset_count": 611,
+      "dataset_bytes": 28174624,
+      "unsafe_dynamic_layers": [],
+      "final_layers": [
+        {
+          "name": "relu",
+          "class_name": "Activation",
+          "units": null,
+          "activation": "relu"
+        },
+        {
+          "name": "global_average_pooling2d",
+          "class_name": "GlobalAveragePooling2D",
+          "units": null,
+          "activation": null
+        },
+        {
+          "name": "flatten",
+          "class_name": "Flatten",
+          "units": null,
+          "activation": null
+        },
+        {
+          "name": "dense",
+          "class_name": "Dense",
+          "units": 2,
+          "activation": "softmax"
+        }
+      ],
+      "hdf5_read_passed": true
+    },
+    "current_keras_load": {
+      "attempted": true,
+      "compile": false,
+      "passed": false,
+      "exception_type": "ModuleNotFoundError",
+      "exception": "No module named 'tensorflow'"
+    },
+    "keras_torch_backend_probe": {
+      "backend": "torch",
+      "compile": false,
+      "passed": false,
+      "exception_type": "ImportError",
+      "exception": "DLL load failed while importing _ml_dtypes_ext: An Application Control policy has blocked this file.",
+      "policy_bypass_attempted": false
+    },
+    "source_documents": [
+      {
+        "path": "models\\Face-Mask-Detection-master\\README.md",
+        "size": 1194,
+        "sha256": "e454cb09bc7db0dbcc01abcd8f2327700084ae72d4b3a475fbdfd7e0be979e1b"
+      },
+      {
+        "path": "models\\Face-Mask-Detection-master\\LICENSE",
+        "size": 1069,
+        "sha256": "b433618a982f569dd5ab94ae5d46bd46ffa5e3760bf6332ad30bc340172ff528"
+      },
+      {
+        "path": "models\\Face-Mask-Detection-master\\mask_detection.ipynb",
+        "size": 191780,
+        "sha256": "87cfc71e0f9585cf40f3b8dd9d6b755c59951a0507bbfe7fe60db63fc62a50dd"
+      }
+    ],
+    "verified_contract_from_notebook": {
+      "input_shape": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "normalization": "x / 255",
+      "training_class_order": [
+        "no-mask",
+        "mask"
+      ],
+      "output_indices": {
+        "without_mask": 0,
+        "with_mask": 1
+      },
+      "recorded_notebook_test_accuracy": 0.6145833333333334,
+      "accuracy_independently_verified": false
+    },
+    "runtime_approval_gate": "unavailable: verified model manifest not configured",
+    "approved_manifest_exists": false
+  },
+  "weapon": {
+    "artifact": {
+      "files": [
+        {
+          "path": "models\\Weapon-Detection-using-Artificial-Intelligence-main\\knife_detection\\frozen_inference_graph.pb",
+          "size": 23017607,
+          "sha256": "12a2c71dc30b3a1174885dbffa21ed86128f8af42297d18b2e6ad0f2164d81c0"
+        },
+        {
+          "path": "models\\Weapon-Detection-using-Artificial-Intelligence-main\\knife_detection\\saved_model\\saved_model.pb",
+          "size": 23105955,
+          "sha256": "0287032142fe3580afc071167d03a7811e79b41075632ffde9e6f63fe461fc5c"
+        },
+        {
+          "path": "models\\Weapon-Detection-using-Artificial-Intelligence-main\\knife_detection\\model.ckpt.data-00000-of-00001",
+          "size": 22466740,
+          "sha256": "7a5ba0a045e9e1e697e7e15726f15af65bf1651a480df7632b8b8373f797a51a"
+        },
+        {
+          "path": "models\\Weapon-Detection-using-Artificial-Intelligence-main\\knife_detection\\model.ckpt.index",
+          "size": 8882,
+          "sha256": "813ed48188ebf8fa6f6a45818275e1e119ff37367d3665497b9828ab7fe65de4"
+        },
+        {
+          "path": "models\\Weapon-Detection-using-Artificial-Intelligence-main\\knife_detection\\model.ckpt.meta",
+          "size": 1140940,
+          "sha256": "a4f15bb3aa87000be28970a0886c06099fa01b6794fb54870578c12eddf9b04c"
+        },
+        {
+          "path": "models\\Weapon-Detection-using-Artificial-Intelligence-main\\knife_detection\\pipeline.config",
+          "size": 4083,
+          "sha256": "6d1bf773e36938d383df66ffb23be938775f4c1fa93de69fec63cf8db4c2b860"
+        },
+        {
+          "path": "models\\Weapon-Detection-using-Artificial-Intelligence-main\\knife_detection\\checkpoint",
+          "size": 77,
+          "sha256": "dd1b025d2e155283f5e300ce95bf6d5b6bc0f7fe010db73daa6975eb896ab9cb"
+        }
+      ],
+      "documented_graph_names": {
+        "image_tensor": true,
+        "detection_boxes": true,
+        "detection_scores": true,
+        "detection_classes": true,
+        "num_detections": true
+      },
+      "label_map_files": [],
+      "license_files": [],
+      "saved_model_variable_files": [],
+      "saved_model_complete": false,
+      "tensorflow_runtime_available": false
+    },
+    "documented_classes": [
+      "Sniper rifle",
+      "Automatic rifle",
+      "Submachine gun",
+      "Shotgun",
+      "Handgun",
+      "Knife"
+    ],
+    "documented_runtime": {
+      "python": "3.7.3",
+      "tensorflow": "1.14.0"
+    },
+    "runtime_approval_gate": "unavailable: verified model manifest not configured",
+    "approved_manifest_exists": false
+  },
+  "services": {
+    "status_before_blank_frame": {
+      "face": "ready",
+      "person": "ready",
+      "mask": "unavailable: verified model manifest not configured",
+      "weapon": "unavailable: verified model manifest not configured"
+    },
+    "status_after_blank_frame": {
+      "face": "ready",
+      "person": "ready",
+      "mask": "unavailable: verified model manifest not configured",
+      "weapon": "unavailable: verified model manifest not configured"
+    },
+    "details": {
+      "models": {
+        "face": {
+          "name": "OpenCV Zoo YuNet + SFace",
+          "status": "ready",
+          "backend": "opencv-dnn-cpu",
+          "classes": [
+            "face",
+            "128-dimensional embedding"
+          ],
+          "enrolled_people": 0,
+          "reference_embeddings": 0,
+          "detection_threshold": 0.8,
+          "similarity_threshold": 0.363,
+          "license": "YuNet MIT; SFace Apache-2.0"
+        },
+        "person": {
+          "name": "OpenCV default HOG people detector",
+          "status": "ready",
+          "backend": "hog",
+          "classes": [
+            "person"
+          ],
+          "confidence_threshold": 0.5,
+          "license": "Apache-2.0",
+          "input_shape": null,
+          "limitations": "Retail SSD expects mostly upright, full-body pedestrians; HOG is a lower-accuracy fallback."
+        },
+        "mask": {
+          "name": "Administrator-approved ONNX mask/no-mask model",
+          "status": "unavailable: verified model manifest not configured",
+          "backend": "none",
+          "classes": [],
+          "confidence_threshold": 0.6,
+          "source": null,
+          "license": null,
+          "limitations": "Classifier boxes are YuNet face ROIs, not independently trained mask boxes; uncertain/low-quality crops do not raise compliance events."
+        },
+        "weapon": {
+          "name": "Administrator-approved ONNX weapon detector",
+          "status": "unavailable: verified model manifest not configured",
+          "backend": "none",
+          "classes": [],
+          "confidence_threshold": 0.45,
+          "source": null,
+          "license": null,
+          "alert_semantics": "UNVERIFIED AI ALERT; administrator confirmation or dismissal required"
+        }
+      },
+      "rules": {
+        "face_match_threshold": 0.363,
+        "person_confidence": 0.5,
+        "mask_confidence": 0.6,
+        "weapon_confidence": 0.45,
+        "recognized_face_events": true,
+        "unknown_face_events": true,
+        "mask_events": true,
+        "mask_event_classes": [
+          "no_mask"
+        ],
+        "weapon_events": true,
+        "intrusion_events": true,
+        "intrusion_requires_sensor": false,
+        "sensor_motion_ttl": 5.0,
+        "sensor_door_ttl": 30.0
+      },
+      "sampling": {
+        "outer_every_n_frames": 3,
+        "person_every_n_frames": 3,
+        "face_every_n_frames": 6,
+        "mask_every_n_frames": 12,
+        "weapon_every_n_frames": 12
+      },
+      "execution": "single bounded worker; latest frame wins; CPU only",
+      "worker_running": false,
+      "last_analysis_at": null,
+      "analysis_age_seconds": null
+    },
+    "blank_frame_diagnostic": {
+      "frame_number": 1,
+      "detections": [],
+      "services_run": [
+        "face",
+        "person"
+      ],
+      "services_skipped": [
+        "mask",
+        "weapon"
+      ],
+      "errors": [],
+      "inference_ms": {
+        "person": 0.0,
+        "face": 12.0
+      },
+      "rules": {
+        "face_match_threshold": 0.363,
+        "person_confidence": 0.5,
+        "mask_confidence": 0.6,
+        "weapon_confidence": 0.45,
+        "recognized_face_events": true,
+        "unknown_face_events": true,
+        "mask_events": true,
+        "mask_event_classes": [
+          "no_mask"
+        ],
+        "weapon_events": true,
+        "intrusion_events": true,
+        "intrusion_requires_sensor": false,
+        "sensor_motion_ttl": 5.0,
+        "sensor_door_ttl": 30.0
+      }
+    }
+  },
+  "decision": {
+    "mask": "unavailable; preserve H5 but do not activate without validated conversion, complete provenance, held-out evaluation and approved ONNX manifest",
+    "weapon": "unavailable; preserve artifacts but do not activate without label-map/license provenance, supported validated runtime and approved ONNX manifest",
+    "replacement_models_downloaded": false,
+    "model_files_modified_or_deleted": false
+  }
+}
