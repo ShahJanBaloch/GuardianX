@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "models": {
+    "mask": {
+      "approved": false,
+      "path": "approved/mask_detector.onnx",
+      "sha256": "REPLACE_WITH_64_CHARACTER_SHA256_OF_THE_APPROVED_ONNX_FILE",
+      "size": "REPLACE_WITH_EXACT_BYTE_SIZE",
+      "source_url": "https://official-publisher.example/model-card",
+      "license": "REPLACE_WITH_MODEL_AND_DATASET_LICENSE_NOTES",
+      "labels": ["mask", "no_mask"],
+      "format": "onnx",
+      "backend": "face-classifier",
+      "config": {
+        "input": {
+          "shape": [1, 224, 224, 3],
+          "layout": "NHWC",
+          "color": "RGB",
+          "normalization": "x / 127.5 - 1"
+        },
+        "output_indices": {
+          "mask": 0,
+          "no_mask": 1
+        },
+        "output_activation": "softmax"
+      }
+    },
+    "weapon": {
+      "approved": false,
+      "path": "approved/weapon_detection.onnx",
+      "sha256": "REPLACE_WITH_64_CHARACTER_SHA256_OF_THE_APPROVED_ONNX_FILE",
+      "size": "REPLACE_WITH_EXACT_BYTE_SIZE",
+      "source_url": "https://official-publisher.example/model-card",
+      "license": "REPLACE_WITH_MODEL_AND_DATASET_LICENSE_NOTES",
+      "labels": ["gun", "knife"],
+      "format": "onnx",
+      "backend": "opencv-dnn",
+      "config": {}
+    }
+  }
+}
