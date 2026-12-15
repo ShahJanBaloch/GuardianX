@@ -1,0 +1,88 @@
+{
+  "source": "S:\\GUARDIANX\\docs\\live_camera_snapshot.jpg",
+  "frames_read": 5,
+  "frames_analyzed": 5,
+  "sample_every": 1,
+  "still_image_repeat": 5,
+  "elapsed_seconds": 0.349,
+  "accuracy_measured": false,
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "opencv": "4.11.0",
+    "logical_cpus": 12
+  },
+  "notice": "Smoke test only; use scripts/evaluate_ai_models.py with held-out annotations for accuracy metrics.",
+  "models": {
+    "person": {
+      "details": {
+        "name": "OpenCV default HOG people detector",
+        "status": "ready",
+        "backend": "hog",
+        "classes": [
+          "person"
+        ],
+        "confidence_threshold": 0.5,
+        "license": "Apache-2.0",
+        "input_shape": null,
+        "limitations": "Retail SSD expects mostly upright, full-body pedestrians; HOG is a lower-accuracy fallback."
+      },
+      "status": "ready",
+      "latency_ms": {
+        "min": 60.8,
+        "mean": 69.1,
+        "p95": 90.3,
+        "max": 90.3
+      },
+      "total_detections": 0
+    }
+  },
+  "load_errors": {},
+  "results": [
+    {
+      "frame": 1,
+      "services": {
+        "person": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 2,
+      "services": {
+        "person": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 3,
+      "services": {
+        "person": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 4,
+      "services": {
+        "person": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 5,
+      "services": {
+        "person": {
+          "detections": [],
+          "error": null
+        }
+      }
+    }
+  ]
+}
