@@ -1,0 +1,90 @@
+{
+  "source": "S:\\GUARDIANX\\docs\\live_camera_snapshot.jpg",
+  "frames_read": 5,
+  "frames_analyzed": 5,
+  "sample_every": 1,
+  "still_image_repeat": 5,
+  "elapsed_seconds": 0.235,
+  "accuracy_measured": false,
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "opencv": "4.11.0",
+    "logical_cpus": 12
+  },
+  "notice": "Smoke test only; use scripts/evaluate_ai_models.py with held-out annotations for accuracy metrics.",
+  "models": {
+    "face": {
+      "details": {
+        "name": "OpenCV Zoo YuNet + SFace",
+        "status": "ready",
+        "backend": "opencv-dnn-cpu",
+        "classes": [
+          "face",
+          "128-dimensional embedding"
+        ],
+        "enrolled_people": 0,
+        "reference_embeddings": 0,
+        "detection_threshold": 0.8,
+        "similarity_threshold": 0.363,
+        "license": "YuNet MIT; SFace Apache-2.0"
+      },
+      "status": "ready",
+      "latency_ms": {
+        "min": 29.8,
+        "mean": 42.7,
+        "p95": 87.2,
+        "max": 87.2
+      },
+      "total_detections": 0
+    }
+  },
+  "load_errors": {},
+  "results": [
+    {
+      "frame": 1,
+      "services": {
+        "face": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 2,
+      "services": {
+        "face": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 3,
+      "services": {
+        "face": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 4,
+      "services": {
+        "face": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 5,
+      "services": {
+        "face": {
+          "detections": [],
+          "error": null
+        }
+      }
+    }
+  ]
+}
