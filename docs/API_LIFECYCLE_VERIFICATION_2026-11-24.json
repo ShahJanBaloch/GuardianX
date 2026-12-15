@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-24",
+  "scope": "Authenticated server-managed camera lifecycle and graceful Windows stop path",
+  "server": {
+    "base_url": "http://127.0.0.1:8001",
+    "runner": "scripts/run_server.py",
+    "health_http_status": 200,
+    "database_connected": true,
+    "migrations_current": true,
+    "arduino_connected": false
+  },
+  "authentication": {
+    "temporary_admin_id": 11,
+    "login_http_status": 200,
+    "temporary_admin_disabled_after_test": true
+  },
+  "camera": {
+    "start_http_status": 200,
+    "online": true,
+    "index": 0,
+    "backend": "DSHOW",
+    "resolution": [1280, 720],
+    "reported_fps": 20.0,
+    "snapshot_http_status": 200,
+    "snapshot_content_type": "image/jpeg",
+    "snapshot_bytes": 50670,
+    "snapshot_jpeg_magic": true,
+    "snapshot_decoded": true,
+    "stream_http_status": 200,
+    "stream_content_type": "multipart/x-mixed-replace; boundary=frame",
+    "stream_boundary_present": true,
+    "stream_jpeg_frame_present": true,
+    "stop_http_status": 200,
+    "offline_after_stop": true,
+    "connection_after_stop": "stopped",
+    "events_created": 0
+  },
+  "models": {
+    "face": "ready",
+    "person": "ready",
+    "mask": "unavailable: verified model manifest not configured",
+    "weapon": "unavailable: verified model manifest not configured",
+    "live_inference_sample_ms": {
+      "person": 1259.7
+    },
+    "latency_note": "One live server status sample, not a controlled benchmark or accuracy measurement."
+  },
+  "shutdown": {
+    "first_attempt_http_status": 401,
+    "first_attempt_reason": "DEVICE_API_TOKEN was not configured",
+    "fix": "run_server.py now generates and persists a random local token when blank, without printing it",
+    "verified_with": "PORT=8001 .venv/Scripts/python.exe scripts/stop_guardian_x.py",
+    "endpoint_http_status": 200,
+    "application_shutdown_completed": true,
+    "port_8001_listening_afterward": false
+  },
+  "limitations": [
+    "No identity accuracy was measured; the face gallery was empty.",
+    "Mask and weapon inference did not run because no approved model manifest was configured.",
+    "Physical Arduino, R307, keypad, LCD, PIR, reed, relay, solenoid, RGB and buzzer operation was not tested.",
+    "Browser pointer and screenshot verification was unavailable because the browser viewport was hidden; structural and scripted DOM/API checks passed without JavaScript errors."
+  ]
+}

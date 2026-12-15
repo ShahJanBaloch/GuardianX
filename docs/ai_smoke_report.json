@@ -1,0 +1,1682 @@
+{
+  "source": "S:\\GUARDIANX\\.venv\\Lib\\site-packages\\ultralytics\\assets\\bus.jpg",
+  "frames_read": 21,
+  "frames_analyzed": 21,
+  "sample_every": 1,
+  "still_image_repeat": 21,
+  "elapsed_seconds": 6.047,
+  "accuracy_measured": false,
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "opencv": "4.11.0",
+    "logical_cpus": 12
+  },
+  "notice": "Smoke test only; use scripts/evaluate_ai_models.py with held-out annotations for accuracy metrics.",
+  "models": {
+    "face": {
+      "details": {
+        "name": "OpenCV Zoo YuNet + SFace",
+        "status": "ready",
+        "backend": "opencv-dnn-cpu",
+        "classes": [
+          "face",
+          "128-dimensional embedding"
+        ],
+        "enrolled_people": 0,
+        "reference_embeddings": 0,
+        "detection_threshold": 0.8,
+        "similarity_threshold": 0.363,
+        "license": "YuNet MIT; SFace Apache-2.0"
+      },
+      "status": "ready",
+      "latency_ms": {
+        "min": 92.9,
+        "mean": 112.4,
+        "p95": 128.4,
+        "max": 171.0
+      },
+      "total_detections": 42
+    },
+    "person": {
+      "details": {
+        "name": "OpenCV default HOG people detector",
+        "status": "ready",
+        "backend": "hog",
+        "classes": [
+          "person"
+        ],
+        "confidence_threshold": 0.5,
+        "license": "Apache-2.0",
+        "input_shape": null,
+        "limitations": "Retail SSD expects mostly upright, full-body pedestrians; HOG is a lower-accuracy fallback."
+      },
+      "status": "ready",
+      "latency_ms": {
+        "min": 125.8,
+        "mean": 175.2,
+        "p95": 186.7,
+        "max": 317.9
+      },
+      "total_detections": 21
+    },
+    "mask": {
+      "details": {
+        "name": "Administrator-approved ONNX mask/no-mask model",
+        "status": "unavailable: verified model manifest not configured",
+        "backend": "none",
+        "classes": [],
+        "confidence_threshold": 0.6,
+        "source": null,
+        "license": null,
+        "limitations": "Classifier boxes are YuNet face ROIs, not independently trained mask boxes; uncertain/low-quality crops do not raise compliance events."
+      },
+      "status": "unavailable: verified model manifest not configured",
+      "latency_ms": {
+        "min": 0.0,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "total_detections": 0
+    },
+    "weapon": {
+      "details": {
+        "name": "Administrator-approved ONNX weapon detector",
+        "status": "unavailable: verified model manifest not configured",
+        "backend": "none",
+        "classes": [],
+        "confidence_threshold": 0.45,
+        "source": null,
+        "license": null,
+        "alert_semantics": "UNVERIFIED AI ALERT; administrator confirmation or dismissal required"
+      },
+      "status": "unavailable: verified model manifest not configured",
+      "latency_ms": {
+        "min": 0.0,
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "total_detections": 0
+    }
+  },
+  "load_errors": {},
+  "results": [
+    {
+      "frame": 1,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 2,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 3,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 4,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 5,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 6,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 7,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 8,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 9,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 10,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 11,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 12,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 13,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 14,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 15,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 16,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 17,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 18,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 19,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 20,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "frame": 21,
+      "services": {
+        "face": {
+          "detections": [
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.916,
+              "box": [
+                112,
+                415,
+                42,
+                54
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            },
+            {
+              "type": "face",
+              "label": "UNKNOWN",
+              "identity": null,
+              "identity_status": "unknown",
+              "class_name": "face",
+              "confidence": 0.0,
+              "similarity": -1.0,
+              "similarity_threshold": 0.363,
+              "detection_confidence": 0.911,
+              "box": [
+                268,
+                422,
+                38,
+                50
+              ],
+              "severity": "info",
+              "model": "OpenCV Zoo YuNet + SFace"
+            }
+          ],
+          "error": null
+        },
+        "person": {
+          "detections": [
+            {
+              "type": "person",
+              "label": "Person",
+              "class_name": "person",
+              "confidence": 0.548,
+              "score_type": "HOG decision score, not probability",
+              "box": [
+                453,
+                531,
+                67,
+                134
+              ],
+              "severity": "info"
+            }
+          ],
+          "error": null
+        },
+        "mask": {
+          "detections": [],
+          "error": null
+        },
+        "weapon": {
+          "detections": [],
+          "error": null
+        }
+      }
+    }
+  ]
+}
