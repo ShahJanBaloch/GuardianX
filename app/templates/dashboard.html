@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GUARDIAN-X — Security Operations Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --navy-950: #030712;
+      --navy-900: #0a0f1e;
+      --navy-800: #0f1a2e;
+      --navy-700: #162040;
+      --cyan-glow: 0 0 20px rgba(6,182,212,0.15);
+      --red-glow:  0 0 20px rgba(239,68,68,0.2);
+    }
+    * { box-sizing: border-box; }
+    body { background: var(--navy-950); font-family: 'Inter', system-ui, sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    /* Sidebar */
+    #sidebar { width: 220px; min-height: 100vh; background: var(--navy-900);
+      border-right: 1px solid #1e293b; flex-shrink: 0; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+      border-radius: 8px; cursor: pointer; transition: all .15s;
+      color: #94a3b8; font-size: 0.875rem; font-weight: 500; }
+    .nav-item:hover { background: #1e293b; color: #e2e8f0; }
+    .nav-item.active { background: rgba(6,182,212,0.12); color: #22d3ee;
+      border-left: 2px solid #22d3ee; }
+    .nav-icon { font-size: 1.1rem; width: 20px; text-align: center; }
+
+    /* Cards */
+    .card { background: var(--navy-800); border: 1px solid #1e293b; border-radius: 12px; }
+    .card-header { padding: 16px 20px 0; }
+    .card-body { padding: 16px 20px; }
+    .card-title { font-size: 0.75rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: #64748b; }
+
+    /* Stat cards */
+    .stat-card { background: var(--navy-800); border: 1px solid #1e293b;
+      border-radius: 12px; padding: 18px 20px; }
+    .stat-value { font-size: 2rem; font-weight: 800; line-height: 1; margin-top: 6px; }
+    .stat-label { font-size: 0.75rem; color: #64748b; font-weight: 500; }
+
+    /* Status dots */
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display:inline-block;}
+    .dot-green { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .dot-red   { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+    .dot-amber { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+    .dot-slate { background: #475569; }
+
+    /* Badges */
+    .badge { font-size: 0.65rem; font-weight: 700; letter-spacing:.05em;
+      padding: 2px 8px; border-radius: 999px; }
+    .badge-critical { background: rgba(239,68,68,.15); color: #f87171; border:1px solid rgba(239,68,68,.3); }
+    .badge-warning  { background: rgba(245,158,11,.12); color: #fbbf24; border:1px solid rgba(245,158,11,.3); }
+    .badge-info     { background: rgba(6,182,212,.1);  color: #22d3ee;  border:1px solid rgba(6,182,212,.25); }
+    .badge-success  { background: rgba(34,197,94,.1);  color: #4ade80;  border:1px solid rgba(34,197,94,.25); }
+    .badge-slate    { background: rgba(100,116,139,.12);color: #94a3b8;  border:1px solid rgba(100,116,139,.25); }
+
+    /* Alert pulse */
+    @keyframes alert-pulse {
+      0%,100%{ opacity:1; }
+      50%{ opacity:.4; }
+    }
+    .alert-pulse { animation: alert-pulse 1.5s ease-in-out infinite; }
+
+    /* Page sections */
+    .page { display:none; }
+    .page.active { display:block; }
+
+    /* Table */
+    .tbl { width:100%; border-collapse:collapse; font-size:.85rem; }
+    .tbl th { text-align:left; padding:10px 12px; font-size:.7rem; font-weight:700;
+      letter-spacing:.08em; text-transform:uppercase; color:#475569;
+      border-bottom:1px solid #1e293b; white-space:nowrap; }
+    .tbl td { padding:10px 12px; border-bottom:1px solid #111827; vertical-align:middle; }
+    .tbl tr:last-child td { border-bottom:none; }
+    .tbl tr:hover td { background: rgba(255,255,255,.02); }
+
+    /* Button base */
+    .btn { display:inline-flex; align-items:center; gap:6px; font-size:.8rem;
+      font-weight:600; padding:7px 14px; border-radius:8px; cursor:pointer;
+      transition: all .15s; border:none; }
+    .btn-primary { background:#0e7490; color:#fff; }
+    .btn-primary:hover { background:#0891b2; }
+    .btn-danger  { background:rgba(239,68,68,.15); color:#f87171; border:1px solid rgba(239,68,68,.3); }
+    .btn-danger:hover { background:rgba(239,68,68,.25); }
+    .btn-success { background:rgba(34,197,94,.12); color:#4ade80; border:1px solid rgba(34,197,94,.3); }
+    .btn-success:hover { background:rgba(34,197,94,.22); }
+    .btn-ghost   { background:rgba(255,255,255,.04); color:#94a3b8; border:1px solid #1e293b; }
+    .btn-ghost:hover { background:rgba(255,255,255,.08); color:#e2e8f0; }
+    .btn-sm { padding:5px 10px; font-size:.75rem; }
+    .btn:disabled { opacity:.4; cursor:not-allowed; }
+
+    /* Input */
+    .inp { background:#0f172a; border:1px solid #1e293b; border-radius:8px;
+      color:#e2e8f0; padding:9px 12px; font-size:.875rem; width:100%; outline:none;
+      transition: border-color .15s; }
+    .inp:focus { border-color:#0891b2; }
+    .inp::placeholder { color:#475569; }
+    .lbl { font-size:.75rem; font-weight:600; color:#64748b; display:block; margin-bottom:5px; }
+
+    /* Modal */
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.7);
+      z-index:50; display:none; place-items:center; }
+    .modal-overlay.open { display:grid; }
+    .modal-box { background:var(--navy-800); border:1px solid #334155;
+      border-radius:16px; padding:28px; width:100%; max-width:480px;
+      max-height:90vh; overflow-y:auto; }
+
+    /* Toast */
+    #toast { position:fixed; bottom:24px; right:24px; z-index:100;
+      pointer-events:none; display:flex; flex-direction:column; gap:8px; }
+    .toast-item { padding:12px 18px; border-radius:10px; font-size:.85rem;
+      font-weight:600; max-width:320px; transform:translateX(120%);
+      transition: transform .3s ease; pointer-events:auto; }
+    .toast-item.show { transform:translateX(0); }
+    .toast-success { background:#052e16; border:1px solid rgba(34,197,94,.3); color:#4ade80; }
+    .toast-error   { background:#1c0a0a; border:1px solid rgba(239,68,68,.3); color:#f87171; }
+    .toast-info    { background:#0c1a2e; border:1px solid rgba(6,182,212,.3); color:#22d3ee; }
+
+    /* Live camera overlay */
+    #cameraOffline { display:flex; flex-direction:column; align-items:center;
+      justify-content:center; gap:8px; color:#334155; }
+
+    /* HW row */
+    .hw-row { display:flex; align-items:center; justify-content:space-between;
+      padding:10px 0; border-bottom:1px solid #1e293b; }
+    .hw-row:last-child { border-bottom:none; }
+
+    /* Section header */
+    .section-title { font-size:1.1rem; font-weight:700; color:#e2e8f0; }
+    .section-sub { font-size:.8rem; color:#475569; margin-top:2px; }
+
+    /* Scan animation for enrollment */
+    @keyframes scan { 0%{ top:0; } 50%{ top:calc(100% - 4px); } 100%{ top:0; } }
+    .scanner-line { position:absolute; left:0; right:0; height:2px;
+      background:linear-gradient(90deg,transparent,#22d3ee,transparent);
+      animation:scan 2s ease-in-out infinite; }
+
+    /* Alert banner */
+    #criticalBanner { display:none; }
+    #criticalBanner.show { display:flex; }
+
+    /* Compact SOC layout for laptop/tablet widths. Tables and evidence cards
+       keep their own horizontal scroll instead of overflowing the viewport. */
+    @media (max-width: 900px) {
+      #sidebar { width: 72px; }
+      #sidebar .px-5, #sidebar .mx-4, #sidebar nav { padding-left: 8px; padding-right: 8px; }
+      #sidebar .px-5 > div:not(:first-child), #sidebar .nav-item { font-size: 0; }
+      #sidebar .nav-item { justify-content: center; padding: 11px 8px; }
+      #sidebar .nav-icon { font-size: 1.1rem; }
+      #sidebar .nav-item span.ml-auto { display: none; }
+      header { padding-left: 16px !important; padding-right: 16px !important; }
+      main { padding: 16px !important; }
+    }
+    @media (max-width: 560px) {
+      #sidebar { width: 56px; }
+      #sidebar .nav-item { padding-left: 4px; padding-right: 4px; }
+      #criticalBanner { display: none !important; }
+      #pageSubtitle { display: none; }
+      .stat-value { font-size: 1.5rem; }
+      .modal-box { width: calc(100vw - 24px); padding: 20px; }
+      #toast { left: 12px; right: 12px; bottom: 12px; }
+      .toast-item { max-width: none; }
+    }
+  </style>
+</head>
+<body class="flex min-h-screen text-slate-100">
+
+<!-- ═══════════════════════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════════════════════ -->
+<aside id="sidebar" class="flex flex-col py-5">
+  <!-- Logo -->
+  <div class="px-5 mb-6">
+    <div class="text-cyan-400 text-xs font-bold tracking-widest mb-1">AI SECURITY</div>
+    <div class="text-xl font-black text-white tracking-tight">GUARDIAN<span class="text-cyan-400">-X</span></div>
+  </div>
+
+  <!-- Alert count badge -->
+  <div id="sidebarAlertBadge" class="mx-4 mb-4 hidden">
+    <div class="flex items-center gap-2 bg-rose-900/30 border border-rose-800/50 rounded-lg px-3 py-2">
+      <span class="dot dot-red alert-pulse"></span>
+      <span id="sidebarAlertCount" class="text-rose-400 text-xs font-bold">0 open alerts</span>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="flex-1 px-3 space-y-1">
+    <div class="nav-item active" data-page="overview">
+      <span class="nav-icon">⬛</span> Overview
+    </div>
+    <div class="nav-item" data-page="surveillance">
+      <span class="nav-icon">📷</span> Surveillance
+    </div>
+    <div class="nav-item" data-page="alerts">
+      <span class="nav-icon">🔔</span> Alert Center
+      <span id="navAlertBadge" class="ml-auto hidden text-xs bg-rose-600 text-white rounded-full px-1.5 py-0.5 font-bold"></span>
+    </div>
+    <div class="nav-item" data-page="users">
+      <span class="nav-icon">👥</span> Users
+    </div>
+    <div class="nav-item" data-page="access">
+      <span class="nav-icon">🔑</span> Access Control
+    </div>
+    <div class="nav-item" data-page="analytics">
+      <span class="nav-icon">📊</span> AI Analytics
+    </div>
+    <div class="nav-item" data-page="hardware">
+      <span class="nav-icon">🖥</span> Hardware
+    </div>
+  </nav>
+
+  <!-- Bottom: system + logout -->
+  <div class="px-4 mt-4 space-y-2">
+    <div class="flex items-center gap-2 text-xs">
+      <span id="sysStatusDot" class="dot dot-slate"></span>
+      <span id="sysStatusText" class="text-slate-500 truncate">Connecting…</span>
+    </div>
+    <button id="btnLogout" class="btn btn-ghost w-full justify-center text-xs">Sign out</button>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════════════════════ -->
+<div class="flex-1 flex flex-col min-w-0">
+
+  <!-- Top bar -->
+  <header class="flex items-center justify-between px-6 py-3 border-b border-slate-800/60 bg-navy-900/50">
+    <div>
+      <h1 id="pageTitle" class="font-bold text-slate-100">System Overview</h1>
+      <p id="pageSubtitle" class="text-slate-500 text-xs mt-0.5">Real-time security monitoring</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <div id="criticalBanner" class="items-center gap-2 bg-rose-900/40 border border-rose-700/50 rounded-lg px-3 py-1.5 text-rose-400 text-xs font-bold alert-pulse">
+        ⚠ CRITICAL ALERT ACTIVE
+      </div>
+      <div class="text-xs text-slate-600" id="lastUpdated">—</div>
+      <button id="btnRefresh" class="btn btn-ghost btn-sm">↻ Refresh</button>
+    </div>
+  </header>
+
+  <!-- Scrollable content -->
+  <main class="flex-1 overflow-y-auto p-6 space-y-6">
+
+    <!-- ─────────────────────────────────────────────────────
+         PAGE: OVERVIEW
+    ────────────────────────────────────────────────────── -->
+    <div id="page-overview" class="page active space-y-6">
+
+      <!-- Stat row -->
+      <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+        <div class="stat-card">
+          <div class="stat-label">Total Users</div>
+          <div id="ov-totalUsers" class="stat-value text-cyan-400">—</div>
+          <div class="text-xs text-slate-500 mt-1">Registered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Access Today</div>
+          <div id="ov-accessToday" class="stat-value text-green-400">—</div>
+          <div class="text-xs text-slate-500 mt-1">Authorized</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Auth Failures</div>
+          <div id="ov-authFails" class="stat-value text-amber-400">—</div>
+          <div class="text-xs text-slate-500 mt-1">Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Open Alerts</div>
+          <div id="ov-openAlerts" class="stat-value text-rose-400">—</div>
+          <div class="text-xs text-slate-500 mt-1">Unresolved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Camera</div>
+          <div id="ov-camera" class="stat-value text-slate-300 text-xl">—</div>
+          <div class="text-xs text-slate-500 mt-1">Live stream</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Hardware</div>
+          <div id="ov-hw" class="stat-value text-slate-300 text-xl">—</div>
+          <div class="text-xs text-slate-500 mt-1">Arduino</div>
+        </div>
+      </div>
+
+      <!-- Middle row: live stream + AI status + latest evidence -->
+      <div class="grid lg:grid-cols-3 gap-5">
+
+        <!-- Live camera (small preview) -->
+        <div class="lg:col-span-2 card overflow-hidden">
+          <div class="card-header pb-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="card-title">Live Surveillance</div>
+              <div class="flex items-center gap-2 mt-1">
+                <span id="ov-camDot" class="dot dot-slate"></span>
+                <span id="ov-camLabel" class="text-xs text-slate-400">—</span>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="switchPage('surveillance')">Full View →</button>
+          </div>
+          <div class="relative bg-black" style="aspect-ratio:16/9">
+            <img id="ov-liveImg" class="w-full h-full object-contain hidden" alt="Live stream" />
+            <div id="ov-cameraOffline" class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center">
+                <div class="text-4xl mb-2">📷</div>
+                <div class="text-slate-600 text-sm">Camera offline</div>
+                <div id="ov-offlineDetail" class="text-slate-500 text-xs mt-2 px-4"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body pt-3">
+            <div class="flex flex-wrap gap-3 text-xs">
+              <span id="ov-zoneState" class="text-slate-400">Zone: —</span>
+              <span id="ov-faceState" class="text-slate-400">Face: —</span>
+              <span id="ov-personState" class="text-slate-400">Person: —</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Model status -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">AI Models</div>
+          </div>
+          <div id="ov-aiModels" class="card-body space-y-3"></div>
+          <div class="border-t border-slate-800 mx-5 pt-3 pb-4">
+            <div class="card-title mb-2">Inference (ms)</div>
+            <div id="ov-inferenceMs" class="space-y-1 text-xs text-slate-400"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent events -->
+      <div class="card">
+        <div class="card-header pb-3 flex items-center justify-between">
+          <div class="card-title">Recent Security Events</div>
+          <button class="btn btn-ghost btn-sm" onclick="switchPage('alerts')">All alerts →</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Time</th><th>Type</th><th>Description</th>
+                <th>Severity</th><th>Confidence</th><th>Evidence</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ov-eventsBody">
+              <tr><td colspan="7" class="text-center text-slate-600 py-6">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────
+         PAGE: SURVEILLANCE
+    ────────────────────────────────────────────────────── -->
+    <div id="page-surveillance" class="page space-y-5">
+      <div class="grid lg:grid-cols-3 gap-5">
+
+        <!-- Big live stream -->
+        <div class="lg:col-span-2 card overflow-hidden">
+          <div class="card-header pb-3 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="card-title">Live AI Camera</div>
+              <div class="flex items-center gap-2 mt-1">
+                <span id="surv-camDot" class="dot dot-slate"></span>
+                <span id="surv-camLabel" class="text-xs text-slate-400">—</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="cameraSelect" class="inp text-sm" style="width:auto;padding:7px 10px"></select>
+              <button id="btnStartCam" class="btn btn-success btn-sm">▶ Start</button>
+              <button id="btnStopCam" class="btn btn-danger btn-sm">■ Stop</button>
+              <button id="btnRefreshCams" class="btn btn-ghost btn-sm">↻</button>
+            </div>
+          </div>
+          <div class="relative bg-black" style="aspect-ratio:16/9">
+            <img id="surv-liveImg" class="w-full h-full object-contain hidden" alt="Live stream" />
+            <div id="surv-offlineMsg" class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center">
+                <div class="text-5xl mb-3">📷</div>
+                <div class="text-slate-500 text-sm">Camera offline — click Start to begin</div>
+                <div id="surv-offlineDetail" class="text-slate-500 text-xs mt-1 px-4">Windows device permissions required</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body pt-3 flex flex-wrap gap-4 text-xs text-slate-400">
+            <span>AI annotations drawn on analyzed frames</span>
+            <span id="surv-lastFrame">Last frame: —</span>
+          </div>
+        </div>
+
+        <!-- Right panel -->
+        <div class="space-y-5">
+          <!-- Zone / detection status -->
+          <div class="card card-body space-y-3">
+            <div class="card-title">Detection Status</div>
+            <div class="hw-row">
+              <span class="text-sm text-slate-300">Person in zone</span>
+              <span id="surv-personZone" class="badge badge-slate">—</span>
+            </div>
+            <div class="hw-row">
+              <span class="text-sm text-slate-300">Face recognition</span>
+              <span id="surv-faceStatus" class="badge badge-slate">—</span>
+            </div>
+            <div class="hw-row">
+              <span class="text-sm text-slate-300">Mask detection</span>
+              <span id="surv-maskStatus" class="badge badge-slate">—</span>
+            </div>
+            <div class="hw-row">
+              <span class="text-sm text-slate-300">Weapon detection</span>
+              <span id="surv-weaponStatus" class="badge badge-slate">—</span>
+            </div>
+          </div>
+
+          <!-- Latest captured photo -->
+          <div class="card overflow-hidden">
+            <div class="card-header pb-2">
+              <div class="card-title">Latest Evidence Photo</div>
+            </div>
+            <div class="relative bg-black mx-5 mb-5 rounded-lg overflow-hidden" style="aspect-ratio:4/3">
+              <img id="surv-evidenceImg" class="w-full h-full object-contain hidden" alt="Evidence" />
+              <div id="surv-evidenceEmpty" class="absolute inset-0 flex items-center justify-center text-slate-600 text-sm">No captures yet</div>
+              <div id="surv-evidenceMeta" class="absolute bottom-0 left-0 right-0 bg-black/70 text-xs text-slate-400 p-2 hidden"></div>
+            </div>
+            <div id="surv-evidenceDetails" class="hidden mx-5 mb-5 mt-3 text-xs text-slate-400 space-y-1">
+              <div id="surv-evidenceIdentity" class="text-sm text-slate-200"></div>
+              <div id="surv-evidenceEvent"></div>
+              <div id="surv-evidenceCamera"></div>
+              <div id="surv-evidenceReview"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────
+         PAGE: ALERT CENTER
+    ────────────────────────────────────────────────────── -->
+    <div id="page-alerts" class="page space-y-5">
+
+      <!-- Summary row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="stat-card border-rose-900/40">
+          <div class="stat-label">Critical</div>
+          <div id="al-critical" class="stat-value text-rose-400">—</div>
+        </div>
+        <div class="stat-card border-amber-900/30">
+          <div class="stat-label">Warnings</div>
+          <div id="al-warning" class="stat-value text-amber-400">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Unverified</div>
+          <div id="al-unverified" class="stat-value text-slate-300">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Dismissed</div>
+          <div id="al-dismissed" class="stat-value text-slate-500">—</div>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="card card-body flex flex-wrap gap-3 items-center">
+        <input id="alertSearch" class="inp text-sm" style="max-width:220px" placeholder="Search events…" />
+        <select id="alertSeverityFilter" class="inp text-sm" style="width:auto;padding:7px 10px">
+          <option value="">All severities</option>
+          <option value="critical">Critical</option>
+          <option value="warning">Warning</option>
+          <option value="info">Info</option>
+        </select>
+        <select id="alertStatusFilter" class="inp text-sm" style="width:auto;padding:7px 10px">
+          <option value="">All statuses</option>
+          <option value="unverified">Unverified</option>
+          <option value="reviewed">Reviewed</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="dismissed">Dismissed</option>
+        </select>
+        <button class="btn btn-ghost btn-sm ml-auto" id="btnRefreshAlerts">↻ Refresh</button>
+      </div>
+
+      <!-- Alert table -->
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Time (PKT)</th><th>Type</th><th>Description</th>
+                <th>Severity</th><th>Confidence</th>
+                <th>Evidence</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="alertsBody">
+              <tr><td colspan="8" class="text-center text-slate-600 py-8">Loading alerts…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────
+         PAGE: USERS
+    ────────────────────────────────────────────────────── -->
+    <div id="page-users" class="page space-y-5">
+      <div class="card card-body flex flex-wrap gap-3 items-center">
+        <input id="userSearch" class="inp text-sm" style="max-width:240px" placeholder="Search name, ID, department…" />
+        <select id="userStatusFilter" class="inp text-sm" style="width:auto;padding:7px 10px">
+          <option value="">All statuses</option>
+          <option value="active">Active</option>
+          <option value="pending">Pending</option>
+          <option value="disabled">Disabled</option>
+        </select>
+        <button class="btn btn-primary ml-auto" id="btnAddUser">+ Add User</button>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>ID</th><th>Full Name</th><th>Employee ID</th>
+                <th>Department</th><th>Role</th><th>Fingerprint</th><th>Face Profile</th>
+                <th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr><td colspan="9" class="text-center text-slate-600 py-8">Loading users…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────
+         PAGE: ACCESS CONTROL
+    ────────────────────────────────────────────────────── -->
+    <div id="page-access" class="page space-y-5">
+
+      <!-- Door control card -->
+      <div class="grid lg:grid-cols-3 gap-5">
+        <div class="card card-body space-y-4">
+          <div class="card-title">Door Control</div>
+          <div class="hw-row">
+            <span class="text-sm text-slate-300">Door status</span>
+            <span id="ac-doorStatus" class="badge badge-slate">—</span>
+          </div>
+          <div class="hw-row">
+            <span class="text-sm text-slate-300">Lock state</span>
+            <span id="ac-lockState" class="badge badge-slate">—</span>
+          </div>
+          <button disabled class="btn btn-ghost w-full justify-center cursor-not-allowed opacity-50 text-xs mt-2">
+            🔒 Two-factor auth required for unlock
+          </button>
+          <button id="btnAlarmReset" class="btn btn-danger w-full justify-center text-xs">
+            ⚠ Reset Alarm
+          </button>
+          <p class="text-slate-600 text-xs">Unlock requires fingerprint + PIN from the Arduino panel. Alarm reset sends authenticated command to hardware.</p>
+        </div>
+
+        <div class="lg:col-span-2 card card-body space-y-3">
+          <div class="card-title">Access Statistics (Today · PKT)</div>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="text-center">
+              <div id="ac-granted" class="text-2xl font-bold text-green-400">—</div>
+              <div class="text-xs text-slate-500 mt-1">Granted</div>
+            </div>
+            <div class="text-center">
+              <div id="ac-denied" class="text-2xl font-bold text-rose-400">—</div>
+              <div class="text-xs text-slate-500 mt-1">Denied</div>
+            </div>
+            <div class="text-center">
+              <div id="ac-lockedOut" class="text-2xl font-bold text-amber-400">—</div>
+              <div class="text-xs text-slate-500 mt-1">Locked Out</div>
+            </div>
+          </div>
+          <canvas id="accessChart" height="120"></canvas>
+        </div>
+      </div>
+
+      <!-- Auth history table -->
+      <div class="card overflow-hidden">
+        <div class="card-header pb-3 flex items-center justify-between">
+          <div class="card-title">Authentication History</div>
+          <button class="btn btn-ghost btn-sm" id="btnRefreshAccess">↻ Refresh</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Time (PKT)</th><th>User</th><th>Method</th>
+                <th>Result</th><th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="accessBody">
+              <tr><td colspan="5" class="text-center text-slate-600 py-8">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────
+         PAGE: AI ANALYTICS
+    ────────────────────────────────────────────────────── -->
+    <div id="page-analytics" class="page space-y-5">
+      <div class="grid lg:grid-cols-2 gap-5">
+        <div class="card card-body">
+          <div class="card-title mb-3">Event Type Breakdown</div>
+          <canvas id="analyticsBar" height="200"></canvas>
+        </div>
+        <div class="card card-body">
+          <div class="card-title mb-3">Severity Distribution</div>
+          <canvas id="analyticsDoughnut" height="200"></canvas>
+        </div>
+      </div>
+      <div class="grid lg:grid-cols-4 gap-4">
+        <div class="stat-card">
+          <div class="stat-label">Face Events</div>
+          <div id="an-face" class="stat-value text-cyan-400">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Mask Events</div>
+          <div id="an-mask" class="stat-value text-teal-400">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Weapon Alerts</div>
+          <div id="an-weapon" class="stat-value text-rose-400">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Person Events</div>
+          <div id="an-person" class="stat-value text-blue-400">—</div>
+        </div>
+      </div>
+      <div class="card card-body">
+        <div class="card-title mb-3">Recent AI Detections</div>
+        <div class="overflow-x-auto">
+          <table class="tbl">
+            <thead>
+              <tr><th>Time</th><th>Type</th><th>Class</th><th>Confidence</th><th>Severity</th><th>Status</th></tr>
+            </thead>
+            <tbody id="analyticsEventsBody">
+              <tr><td colspan="6" class="text-center text-slate-600 py-6">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────
+         PAGE: HARDWARE
+    ────────────────────────────────────────────────────── -->
+    <div id="page-hardware" class="page space-y-5">
+      <div class="grid lg:grid-cols-2 gap-5">
+
+        <!-- Arduino -->
+        <div class="card card-body space-y-1">
+          <div class="card-title mb-2">Arduino / Serial</div>
+          <div id="hw-arduinoRows" class="space-y-0"></div>
+          <div class="flex flex-wrap gap-2 pt-4">
+            <button id="btnHwConnect" class="btn btn-primary btn-sm">↻ Reconnect</button>
+            <button id="btnAlarmReset2" class="btn btn-danger btn-sm">⚠ Reset Alarm</button>
+          </div>
+        </div>
+
+        <!-- Sensors -->
+        <div class="card card-body">
+          <div class="card-title mb-2">Sensor State</div>
+          <div id="hw-sensorRows" class="space-y-0"></div>
+        </div>
+
+        <!-- Camera -->
+        <div class="card card-body">
+          <div class="card-title mb-2">Camera System</div>
+          <div id="hw-cameraRows" class="space-y-0"></div>
+        </div>
+
+        <!-- AI inference latency -->
+        <div class="card card-body">
+          <div class="card-title mb-2">AI Inference Latency</div>
+          <div id="hw-inferenceRows" class="space-y-0"></div>
+          <div class="text-xs text-slate-600 mt-3">Times measured on CPU; actual values vary with frame content.</div>
+        </div>
+      </div>
+
+      <!-- Serial port picker -->
+      <div class="card card-body">
+        <div class="card-title mb-3">Serial Port Configuration</div>
+        <div class="flex flex-wrap gap-3 items-end">
+          <div>
+            <label class="lbl">Available ports</label>
+            <select id="hwPortSelect" class="inp text-sm" style="width:200px;padding:7px 10px"></select>
+          </div>
+          <button id="btnHwSetPort" class="btn btn-primary btn-sm">Apply Port</button>
+          <button id="btnHwRefreshPorts" class="btn btn-ghost btn-sm">↻ Scan Ports</button>
+        </div>
+      </div>
+    </div>
+
+  </main><!-- /main -->
+</div><!-- /content -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODALS
+════════════════════════════════════════════════════════════ -->
+
+<!-- Add / Edit User modal -->
+<div id="modalUser" class="modal-overlay">
+  <div class="modal-box">
+    <h2 id="modalUserTitle" class="text-lg font-bold mb-5">Add User</h2>
+    <form id="formUser" class="space-y-4">
+      <input type="hidden" id="fu-id" />
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="lbl">Full Name *</label>
+          <input id="fu-fullName" class="inp" placeholder="Jane Smith" required />
+        </div>
+        <div>
+          <label class="lbl">Employee ID *</label>
+          <input id="fu-empId" class="inp" placeholder="EMP-001" required />
+        </div>
+        <div>
+          <label class="lbl">Username</label>
+          <input id="fu-username" class="inp" placeholder="jsmith" />
+        </div>
+        <div>
+          <label class="lbl">Department *</label>
+          <input id="fu-dept" class="inp" placeholder="IT Security" required />
+        </div>
+        <div>
+          <label class="lbl">Role</label>
+          <select id="fu-role" class="inp" style="padding:9px 12px">
+            <option value="user">User</option>
+            <option value="operator">Operator</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" id="fu-pinLabel">PIN (6–8 digits) *</label>
+          <input id="fu-pin" class="inp" type="password" placeholder="••••••" pattern="[0-9]{6,8}" maxlength="8" />
+        </div>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="submit" class="btn btn-primary flex-1">Save</button>
+        <button type="button" class="btn btn-ghost flex-1" onclick="closeModal('modalUser')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Fingerprint enrollment modal -->
+<div id="modalEnroll" class="modal-overlay">
+  <div class="modal-box text-center">
+    <div class="text-4xl mb-3">👆</div>
+    <h2 class="text-lg font-bold mb-2" id="enrollTitle">Fingerprint Enrollment</h2>
+    <p id="enrollMsg" class="text-slate-400 text-sm mb-6">Starting enrollment…</p>
+    <!-- scanner animation -->
+    <div class="relative mx-auto bg-slate-800 rounded-xl overflow-hidden mb-6"
+         style="width:120px;height:150px;">
+      <div class="scanner-line" id="scannerLine"></div>
+      <div class="absolute inset-0 flex items-center justify-center text-5xl">🫳</div>
+    </div>
+    <div id="enrollStatus" class="badge badge-info mb-4">Waiting…</div>
+    <button type="button" class="btn btn-ghost w-full" onclick="closeModal('modalEnroll')">Close</button>
+  </div>
+</div>
+
+<!-- Administrator face enrollment modal -->
+<div id="modalFace" class="modal-overlay">
+  <div class="modal-box" style="max-width:760px">
+    <h2 id="faceTitle" class="text-lg font-bold mb-1">Face Registration</h2>
+    <p id="faceUserMeta" class="text-slate-400 text-sm mb-3"></p>
+    <div class="rounded-lg border border-cyan-900/50 bg-cyan-950/20 p-3 text-xs text-cyan-200/80 mb-5">
+      Administrator only. Upload clear, consented images containing exactly one face. Samples and embeddings are never exposed publicly; unknown people are not enrolled automatically.
+    </div>
+    <form id="formFaceEnroll" class="space-y-3">
+      <input type="hidden" id="faceUserId" />
+      <div>
+        <label class="lbl" id="faceUploadLabel">Face images</label>
+        <input id="faceFiles" class="inp" type="file" accept="image/jpeg,image/png,image/webp" multiple required />
+        <p class="text-slate-600 text-xs mt-1">JPG, PNG, or WebP. Each image must contain one sufficiently large, sharp face.</p>
+      </div>
+      <button type="submit" id="btnSaveFace" class="btn btn-primary w-full justify-center">Register Face Profile</button>
+    </form>
+    <div id="faceExisting" class="mt-6 hidden">
+      <div class="flex items-center justify-between mb-3">
+        <div class="card-title">Stored Consent Samples</div>
+        <span id="faceSampleCount" class="badge badge-info">0 samples</span>
+      </div>
+      <div id="faceSamples" class="grid sm:grid-cols-2 gap-3"></div>
+      <button type="button" id="btnDeleteFaceProfile" class="btn btn-danger w-full justify-center mt-5">Delete Entire Face Profile</button>
+    </div>
+    <button type="button" class="btn btn-ghost w-full mt-4" onclick="closeModal('modalFace')">Close</button>
+  </div>
+</div>
+
+<!-- Manual unknown-person association -->
+<div id="modalAssociate" class="modal-overlay">
+  <div class="modal-box">
+    <h2 class="text-lg font-bold mb-1">Associate Unknown-Person Event</h2>
+    <p id="associationEventMeta" class="text-slate-400 text-sm mb-3"></p>
+    <div class="rounded-lg border border-amber-900/50 bg-amber-950/20 p-3 text-xs text-amber-200/80 mb-5">
+      This records an administrator's manual association with an existing user. It does not enroll the unknown face, create a user, or change live recognition.
+    </div>
+    <form id="formEventAssociation" class="space-y-4">
+      <input type="hidden" id="associationEventId" />
+      <div>
+        <label class="lbl" for="associationUser">Existing user *</label>
+        <select id="associationUser" class="inp" required></select>
+      </div>
+      <div>
+        <label class="lbl" for="associationNote">Review note</label>
+        <textarea id="associationNote" class="inp" rows="3" maxlength="500" placeholder="Basis for this manual association"></textarea>
+      </div>
+      <div class="flex gap-3">
+        <button type="submit" id="btnSaveAssociation" class="btn btn-primary flex-1">Save Association</button>
+        <button type="button" class="btn btn-ghost flex-1" onclick="closeModal('modalAssociate')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Evidence lightbox -->
+<div id="modalEvidence" class="modal-overlay" onclick="closeModal('modalEvidence')">
+  <div class="text-center" onclick="event.stopPropagation()">
+    <img id="evidenceImg" src="" class="max-w-screen-md max-h-screen-md rounded-xl border border-slate-700" alt="Evidence" />
+    <p id="evidenceCaption" class="text-slate-400 text-sm mt-3"></p>
+    <button class="btn btn-ghost mt-3" onclick="closeModal('modalEvidence')">Close</button>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast"></div>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

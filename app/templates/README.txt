@@ -1,0 +1,1 @@
+Dashboard templates are served by FastAPI.

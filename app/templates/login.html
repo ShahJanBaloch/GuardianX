@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GUARDIAN-X — Secure Sign In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #030712;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(6,182,212,.12) 0%, transparent 60%),
+        linear-gradient(180deg, #030712 0%, #0a0f1e 100%);
+    }
+    @keyframes float {
+      0%,100%{ transform:translateY(0); }
+      50%{ transform:translateY(-6px); }
+    }
+    .shield { animation: float 4s ease-in-out infinite; }
+    input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+      -webkit-text-fill-color: #e2e8f0 !important;
+    }
+    .inp-login {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      font-size: .9rem;
+      width: 100%;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .inp-login:focus {
+      border-color: #0891b2;
+      box-shadow: 0 0 0 3px rgba(8,145,178,.15);
+    }
+    .inp-login::placeholder { color: #334155; }
+  </style>
+</head>
+<body class="min-h-screen text-white flex flex-col items-center justify-center p-4">
+
+  <!-- Grid pattern overlay -->
+  <div class="fixed inset-0 pointer-events-none opacity-5"
+       style="background-image:linear-gradient(#0891b2 1px,transparent 1px),linear-gradient(90deg,#0891b2 1px,transparent 1px);background-size:40px 40px"></div>
+
+  <!-- Card -->
+  <div class="relative w-full max-w-sm z-10">
+
+    <!-- Glow behind card -->
+    <div class="absolute -inset-1 rounded-2xl opacity-20 blur-xl"
+         style="background:linear-gradient(135deg,#0891b2,#1d4ed8)"></div>
+
+    <div class="relative bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+
+      <!-- Logo block -->
+      <div class="text-center mb-8">
+        <div class="shield text-5xl mb-3">🛡</div>
+        <div class="text-cyan-400 text-xs font-black tracking-widest uppercase mb-1">
+          AI Security Platform
+        </div>
+        <h1 class="text-2xl font-black tracking-tight">
+          GUARDIAN<span class="text-cyan-400">-X</span>
+        </h1>
+        <p class="text-slate-500 text-xs mt-2">Security Operations Center</p>
+      </div>
+
+      <!-- Form -->
+      <form id="loginForm" class="space-y-4" novalidate>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1.5 tracking-wider uppercase">
+            Username
+          </label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            class="inp-login"
+            placeholder="admin"
+            value="admin"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-500 mb-1.5 tracking-wider uppercase">
+            Admin PIN
+          </label>
+          <div class="relative">
+            <input
+              id="pin"
+              name="pin"
+              type="password"
+              class="inp-login pr-10"
+              placeholder="••••••"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              id="togglePin"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 text-sm"
+              tabindex="-1"
+            >👁</button>
+          </div>
+        </div>
+
+        <!-- Error -->
+        <div id="loginError"
+             class="hidden text-rose-400 text-xs font-semibold bg-rose-950/40 border border-rose-900/50 rounded-lg px-3 py-2">
+        </div>
+
+        <button
+          type="submit"
+          id="submitBtn"
+          class="w-full rounded-xl font-bold py-3 text-sm transition-all"
+          style="background:linear-gradient(135deg,#0e7490,#1d4ed8);letter-spacing:.03em"
+        >
+          Sign In to Control Center
+        </button>
+
+      </form>
+
+      <!-- Footer note -->
+      <p class="text-slate-700 text-xs text-center mt-6">
+        Access restricted to authorized administrators.<br/>
+        All activity is logged and monitored.
+      </p>
+    </div>
+
+    <!-- Health indicator -->
+    <div class="mt-4 flex items-center justify-center gap-2">
+      <span id="healthDot" class="inline-block w-2 h-2 rounded-full bg-slate-700"></span>
+      <span id="healthText" class="text-slate-700 text-xs">Checking system…</span>
+    </div>
+  </div>
+
+  <script>
+    // PIN visibility toggle
+    document.getElementById("togglePin").addEventListener("click", () => {
+      const pin = document.getElementById("pin");
+      pin.type = pin.type === "password" ? "text" : "password";
+    });
+
+    // Health check
+    fetch("/api/health").then(r => r.json()).then(d => {
+      document.getElementById("healthDot").className = "inline-block w-2 h-2 rounded-full bg-green-500";
+      document.getElementById("healthText").textContent = `${d.app || "GUARDIAN-X"} — system online`;
+    }).catch(() => {
+      document.getElementById("healthDot").className = "inline-block w-2 h-2 rounded-full bg-rose-500";
+      document.getElementById("healthText").textContent = "Backend unreachable";
+    });
+
+    // Login submit
+    document.getElementById("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const errEl = document.getElementById("loginError");
+      errEl.classList.add("hidden");
+      btn.textContent = "Authenticating…";
+      btn.disabled = true;
+      btn.style.opacity = "0.7";
+
+      try {
+        const r = await fetch("/api/auth/login", {
+          method: "POST",
+          body: new FormData(e.target)
+        });
+        if (r.ok) {
+          btn.textContent = "✓ Access granted";
+          btn.style.background = "linear-gradient(135deg,#065f46,#064e3b)";
+          setTimeout(() => { location.href = "/"; }, 400);
+        } else {
+          errEl.textContent = "Invalid username or PIN. Access denied.";
+          errEl.classList.remove("hidden");
+          document.getElementById("pin").value = "";
+          document.getElementById("pin").focus();
+          btn.textContent = "Sign In to Control Center";
+          btn.disabled = false;
+          btn.style.opacity = "1";
+        }
+      } catch {
+        errEl.textContent = "Network error — backend may be offline.";
+        errEl.classList.remove("hidden");
+        btn.textContent = "Sign In to Control Center";
+        btn.disabled = false;
+        btn.style.opacity = "1";
+      }
+    });
+
+    // Enter key on username → focus pin
+    document.getElementById("username").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); document.getElementById("pin").focus(); }
+    });
+  </script>
+</body>
+</html>
